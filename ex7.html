@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculatrice de cercle</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        div { margin-bottom: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Calculatrice de cercle</h1>
+    <div id="rayon"></div>
+    <div id="perimetre"></div>
+    <div id="surface"></div>
+    <script>
+        const PI = Math.PI;
+        let saisie = prompt("Entrez le rayon du cercle en cm :");
+        let rayon = parseFloat(saisie);
+        if (!isNaN(rayon)) {
+            let perimetre = 2 * PI * rayon;
+            let surface = PI * (rayon * rayon);
+            document.getElementById("rayon").innerHTML = `Rayon : ${rayon} cm`;
+            document.getElementById("perimetre").innerHTML = 
+                `Périmètre : ${perimetre.toFixed(2)} cm`;
+            
+            document.getElementById("surface").innerHTML = 
+                `Surface : ${surface.toFixed(2)} cm²`;
+        } else {
+            alert("Veuillez entrer un nombre valide.");
+        }
+    </script>
+
+</body>
+</html>
